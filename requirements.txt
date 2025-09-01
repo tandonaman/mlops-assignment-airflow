@@ -1,0 +1,14 @@
+scikit-learn==1.4.2
+xgboost==1.6.2
+pandas
+pyarrow
+pytest
+category_encoders
+requests
+google-cloud-storage
+google-cloud-bigquery
+shapely==1.8.5
+dill
+imbalanced-learn==0.12.3
+fsspec
+gcsfs

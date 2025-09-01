@@ -1,0 +1,25 @@
+steps:
+- name: 'gcr.io/cloud-builders/docker'
+  args: ['build', '-t', 'gcr.io/gcp-ml-tutorial-470212/advertising_roi', '.']
+
+- name: 'gcr.io/cloud-builders/docker'
+  args: ['push', 'gcr.io/gcp-ml-tutorial-470212/advertising_roi']
+
+- name: 'gcr.io/gcp-ml-tutorial-470212/advertising_roi'
+  entrypoint: 'bash'
+  args:
+   - '-c'
+   - |
+      python -m pytest
+
+- name: 'gcr.io/cloud-builders/git'
+  args: ['clone', 'https://github.com/tandonaman/mlops-assignment-airflow.git']
+
+- name: 'gcr.io/cloud-builders/gsutil'
+  args: ['cp', 'mlops-assignment-airflow/advertising_model_training.py', 'gs://us-central1-my-composer-air-74efab6b-bucket/dags']
+
+images:
+- 'gcr.io/gcp-ml-tutorial-470212/advertising_roi'
+
+options:
+  logging: CLOUD_LOGGING_ONLY
